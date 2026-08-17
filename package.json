@@ -1,0 +1,22 @@
+{
+  "name": "jeevansetu",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Offline-First Rural Healthcare & Emergency Response Network",
+  "workspaces": ["server", "client"],
+  "scripts": {
+    "sync-shared": "node scripts/sync-shared.js",
+    "predev": "npm run sync-shared",
+    "prebuild": "npm run sync-shared",
+    "dev": "concurrently -k -n SERVER,CLIENT -c green,blue \"npm run dev --workspace=server\" \"npm run dev --workspace=client\"",
+    "build": "npm run build --workspace=server && npm run build --workspace=client",
+    "start": "npm run start --workspace=server",
+    "seed": "npm run seed --workspace=server",
+    "clear-db": "npm run clear-db --workspace=server",
+    "lint": "npm run lint --workspace=server && npm run lint --workspace=client",
+    "test": "npm run test --workspace=server"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
